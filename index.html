@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang='pt-BR'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Pra você, momo</title>
+<style>
+:root { --fundo: #f6e9f7; --texto: #3b1a4a; --destaque: #7b2d9b; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--fundo); color: var(--texto); font-family: Georgia, 'Times New Roman', serif; }
+main { width: 100%; max-width: 760px; }
+.chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; text-align: center; }
+.chamada p { margin: 0; font-size: 1.5rem; }
+.botao { font: inherit; font-size: 1.3rem; padding: 14px 32px; border: 0; border-radius: 999px; background: var(--destaque); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.botao:hover { filter: brightness(1.15); }
+.botao:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+#surpresa { display: none; }
+#surpresa.aberta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; animation: surgir 0.5s ease; }
+#surpresa img { flex: 1 1 260px; max-width: 340px; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 24px rgba(59, 26, 74, 0.3); }
+.texto { flex: 1 1 260px; text-align: left; }
+.texto p { font-size: 1.5rem; line-height: 1.4; margin: 0 0 20px; }
+.texto strong { color: var(--destaque); }
+@keyframes surgir { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #surpresa.aberta { animation: none; } }
+@media (max-width: 600px) { .texto { text-align: center; } }
+</style>
+</head>
+<body>
+<main>
+  <div class='chamada' id='chamada'>
+    <p>Não sabe o que comprar pra sua namorada?!</p>
+    <button class='botao' id='botao' type='button'>Clique aqui &rarr;</button>
+  </div>
+  <section id='surpresa'>
+    <img src='kindle.png' alt='Kindle roxo'>
+    <div class='texto'>
+      <p>Por apenas <strong>R$ 709,00</strong>, você vai deixar seu momo <strong>MUUUITO</strong> feliz!</p>
+      <a class='botao' href='https://www.amazon.com.br/dp/B0G4SMGD8C?ref_=MARS_NAVSTRIPE_desktop_kindle_kindle&amp;th=1' target='_blank' rel='noopener'>Clique aqui para comprar &rarr;</a>
+    </div>
+  </section>
+</main>
+<script>
+  var botao = document.getElementById('botao');
+  var chamada = document.getElementById('chamada');
+  var surpresa = document.getElementById('surpresa');
+  botao.addEventListener('click', function () {
+    chamada.style.display = 'none';
+    surpresa.classList.add('aberta');
+  });
+</script>
+</body>
+</html>
